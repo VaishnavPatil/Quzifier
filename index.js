@@ -1,5 +1,6 @@
 let readlineSync = require("readline-sync");
-let userName = readlineSync.question("Enter your Name:- ");
+let kuler = require("kuler");
+let userName = readlineSync.question(kuler("Enter your Name:- ", "#800080"));
 let score  = 0;
 const dataset = {
   data: [
@@ -59,13 +60,13 @@ function getCorrectAnswer(userAnswer, correctAnswer)
 {
     if(userAnswer === correctAnswer)
     {
-        console.log("Correct Answer!");
+        console.log(kuler("Correct Answer!", "#00FF00"));
         score++;
         console.log(`Your Score is ${score}`);
     }
     else
     {
-        console.log(`Wrong Answer! The Correct Answer is option '${correctAnswer}'`)
+        console.log(kuler(`Wrong Answer! The Correct Answer is option '${correctAnswer}'`, "#FF0000"));
     }
 }
 function showQuestionsAndoptions(dataset)
@@ -86,6 +87,7 @@ function HighScore(leaderBoard)
     leaderBoard.data.push({name : userName, score : score});
     console.log(leaderBoard);
     let sortedList = leaderBoard.data.sort((a, b)=> b.score - a.score)
+    console.log("Check your position on leaderboard");
     //console.log(sortedList);
     for(let leader of sortedList)
     {
