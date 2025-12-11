@@ -1,4 +1,5 @@
 let readlineSync = require("readline-sync");
+let userName = readlineSync.question("Enter your Name:- ");
 let score  = 0;
 const dataset = {
   data: [
@@ -36,6 +37,24 @@ const dataset = {
   ]
 };
 
+const leaderBoard = 
+{
+    data :[
+    {
+        name : "Alice",
+        score : 3
+    },
+    {
+        name : "Bob",
+        score : 2,
+    },
+    {
+        name : "Charlie",
+        score : 1,
+    }
+]
+}
+
 function getCorrectAnswer(userAnswer, correctAnswer)
 {
     if(userAnswer === correctAnswer)
@@ -62,4 +81,16 @@ function showQuestionsAndoptions(dataset)
        getCorrectAnswer(userAnswer, dataset.data[i].correctAnswer)
     }
 }
+function HighScore(leaderBoard)
+{
+    leaderBoard.data.push({name : userName, score : score});
+    console.log(leaderBoard);
+    let sortedList = leaderBoard.data.sort((a, b)=> b.score - a.score)
+    //console.log(sortedList);
+    for(let leader of sortedList)
+    {
+        console.log(`${leader.name} - Score:- ${leader.score}`);
+    }
+}
 showQuestionsAndoptions(dataset);
+HighScore(leaderBoard);
