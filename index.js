@@ -1,5 +1,5 @@
 let readlineSync = require("readline-sync");
-
+let score  = 0;
 const dataset = {
   data: [
     {
@@ -41,6 +41,8 @@ function getCorrectAnswer(userAnswer, correctAnswer)
     if(userAnswer === correctAnswer)
     {
         console.log("Correct Answer!");
+        score++;
+        console.log(`Your Score is ${score}`);
     }
     else
     {
